@@ -12,8 +12,8 @@ This project simulates Stage 1 desktop feasibility screening for large-scale sol
 
 A Multi-Criteria Decision Analysis (MCDA) was applied using five weighted spatial criteria and three independent hard-exclusion masks to identify land parcels with the highest potential for utility-scale solar farm development.
 - The output is a continuous weighted-sum raster with 69 distinct values (zero, plus 68 on a 0.05 lattice from 1.15 to 5.00).
-- The fractions of Victoria scoring 0 is equal 37.4%, the part scoring over 0 is 62.6% of the state and the part scoring over 4.5 is 10%. 
-- The square over 4.0  covers 59% of non-excluded land. 
+- 37.4% of Victoria scores 0; 62.6% scores above 0, and 10% scores 4.5 or more. 
+- The ≥4.0 class covers 59% of non-excluded land.
 - In addition, 12 of 21 farms (57%) fall in the ≥4.5 class, which covers 16% of non-excluded land (indication only, postcode-based locations). A validation would require the exact coordinates of each project rather than postcode centroids.
 
 **CRS:** GDA2020 MGA Zone 55 (EPSG:7855) — current Australian standard for Victorian spatial work.
@@ -40,7 +40,7 @@ Final = Suitability × CAPAD_mask × Urban_mask × Conservation_mask
 | Criterion | Weight | Best score (5) | Low score (0 or 1)| Rationale |
 |-----------|--------|----------------|--------------|-----------|
 | Solar irradiance (GHI) | 35% | >5.0 kWh/m²/day | N/A | Primary revenue driver |
-| Slope (from DEM) | 25% | 0–3° | >10° | Earthworks are large construction cost variable |
+| Slope (from DEM) | 25% | 0–3° | >10° | Earthworks are a major construction cost |
 | Distance to transmission | 20% | <5km | >30km | Grid connection can add cost to a project |
 | Land zoning | 10% | Farming Zone (FZ) | Residential, urban, parks | score 0-5 |
 | Distance to roads | 10% | <2km to sealed road | >20km | Construction logistics |
@@ -142,7 +142,7 @@ Most layers are Creative Commons Attribution. Road data is derived from OpenStre
 
 - **North-West Victoria (Mildura → Kerang)** and the Murray River corridor consistently score 4–5 (High to Very High), driven by GHI >5.0 kWh/m²/day, flat terrain, large Farming Zone parcels, and proximity to existing transmission infrastructure.
 - **5 committed projects and 11 probable projects** from the CER pipeline cluster in high-suitability zones identified by the analysis, including Corop (440 MW), Nowingi (300 MW), and West Mokoan (300 MW).
-- **The Central North REZ** (Bendigo to Shepparton), planned for declaration in 2026, overlaps high-suitability zones identified in this analysis — consistent with VicGrid's own REZ planning rationale. Several solar farms are already under development in that corridor.
+- **The Central North REZ** (Bendigo to Shepparton) scores highly in this model, but VicGrid dropped it in September 2026 because of limited grid capacity, biodiversity and flooding concerns — factors this model does not capture (see Limitations).
 - **Gippsland and the Central Highlands** score moderate (2–3), reflecting steeper terrain and lower GHI despite reasonable grid access.
 - **Melbourne metropolitan area, Geelong, Ballarat, Bendigo, Shepparton** are uniformly excluded by the urban zoning mask, as are Alpine National Park, Wilsons Promontory, the Grampians, and other CAPAD-listed protected areas.
 
@@ -152,7 +152,7 @@ Most layers are Creative Commons Attribution. Road data is derived from OpenStre
 
 This is a Stage 1 desktop feasibility screen. It identifies where solar development is *physically viable* at a broad scale — it does not replace the detailed assessments required before any project proceeds to planning approval or financing.
 
-**Grid capacity not modelled.** Distance to transmission is used as a proxy for connection cost, but does not account for available network capacity. Transmission lines in high-suitability zones because it can be a blocker.
+**Grid capacity not modelled.** Distance to transmission is used as a proxy for connection cost, but does not account for available network capacity. Transmission lines in high-suitability zones may already be at capacity, which can block new projects.
 
 **Cadastral parcels not modelled.** The analysis operates on planning zones, not land titles. High-suitability cells may be fragmented across multiple landowners, requiring negotiation that spatial data cannot predict. Utility-scale development typically requires 200–500+ contiguous hectares under a workable lease arrangement.
 
@@ -166,9 +166,9 @@ This is a Stage 1 desktop feasibility screen. It identifies where solar developm
 
 **Solar project locations.** Project markers shown on the map are approximate, derived from CER postcode data and public project records rather than surveyed coordinates. Shown as context only, not as authoritative siting.
 
-**Currency.** The analysis reflects data accessed in April 2026. Planning zones, REZ boundaries, and transmission infrastructure are subject to ongoing change as Victoria's energy transition accelerates. The Central North REZ has not yet been formally declared and is therefore absent from the REZ boundary layer.
-
 **CAPAD.** The exclusion mask is made up of all CAPAD areas, which fall into different categories (national parks, private and Aboriginal lands). I treated them all as unbuildable, but some categories allow development under certain conditions. A next stage would use CAPAD's IUCN category field to identify which protected areas could be open to discussion for a solar farm. In addition, surveys of the land rated suitable would assess the farm's impact on local biodiversity.
+
+**Currency.** The data date from April 2026, before the REZ declarations, so the REZ layer shows the proposed boundaries.
 
 ---
 
@@ -186,16 +186,17 @@ This is a Stage 1 desktop feasibility screen. It identifies where solar developm
 
 ### Victorian Renewable Energy Zones (REZs)
 
-VicGrid manages five declared REZs in Victoria. This analysis overlays REZ boundaries to contextualise high-suitability zones within the state's grid planning framework:
+VicGrid manages six declared REZs in Victoria. This analysis overlays REZ boundaries to contextualise high-suitability zones within the state's grid planning framework:
 
 | REZ | Primary resource | Notes |
 |-----|------------------|-------|
-| North West (Kerang to Mildura) | Solar | Highest suitability in this analysis |
-| Western Victoria (Wimmera Mallee) | Solar + wind | Strong solar, grid constraints |
+| South West | Solar + wind | Declared May 2026 |
+| North West (Kerang to Swan Hill) | Solar | Highest suitability in this analysis |
+| Western (Wimmera Mallee) | Solar + wind | Strong solar, grid constraints |
 | Central Highlands | Wind | Lower solar suitability, steeper terrain |
 | Gippsland | Wind + solar | Moderate suitability |
 | Gippsland Shoreline | Offshore wind | Not applicable to this analysis |
-| Central North (Bendigo to Shepparton) | Solar | Planned 2026 — overlaps high-suitability zones |
+| Central North (Bendigo to Shepparton) | Solar | Not declared (removed Sept 2026) — the area scores highly in this model |
 
 ### Key Bodies Referenced
 
@@ -217,8 +218,6 @@ This project simulates **Stage 1**:
 4. Planning permit (local council + Victorian Government)
 5. Grid connection application (AEMO / network operator)
 6. Construction and commissioning
-
-Exclusion zones align with CAPAD 2022 protected areas and Victorian planning zones under the *Planning and Environment Act 1987*, consistent with desktop feasibility screening methodology.
 
 ---
 
