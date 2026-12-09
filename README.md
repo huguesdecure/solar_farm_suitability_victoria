@@ -143,7 +143,7 @@ This is an indicative check rather than a validation: farm locations are approxi
 | Layer | Source | URL | Format | Accessed | Licence |
 |-------|--------|-----|--------|----------|---------|
 | Solar irradiance (GHI) | Global Solar Atlas | globalsolaratlas.info/download | GeoTIFF | 12 Apr 2026 | CC BY 4.0 |
-| DEM / Elevation (10 m) | Vicmap Elevation 10 m DEM, via ELVIS (Geoscience Australia) | elevation.fsdf.org.au | Esri Grid (ADF) | 12 Apr 2026 | CC BY 4.0 |
+| DEM / elevation 10 m|Vicmap Elevation 10 M |Via DataShare|12 Apr 2016|CC BY 4.0|
 | Transmission lines | AREMI | aremi.v2.terria.io | GeoJSON / SHP | 12 Apr 2026 | to verify |
 | Protected areas | CAPAD / DCCEEW | dcceew.gov.au/parks-heritage/parks/capad | Shapefile | 12 Apr 2026 | CC BY |
 | Roads | Geofabrik / OSM | download.geofabrik.de/australia-oceania | Shapefile | 12 Apr 2026 | ODbL 1.0 |
