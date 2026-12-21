@@ -16,11 +16,28 @@ A Multi-Criteria Decision Analysis (MCDA) was applied using five weighted spatia
 - The ≥4.0 class covers 59% of non-excluded land.
 - 12 of 21 operational solar farms (57%) fall in the ≥4.5 class, which covers 16% of non-excluded land (approximate locations; see Validation).
 
-**CRS:** GDA2020 MGA Zone 55 (EPSG:7855) — current Australian standard for Victorian spatial work.
+**CRS:** GDA2020 zone 55 (EPSG:7855)
 **Resolution:** 250 m
 **Tools:** QGIS 3.40 LTS, GDAL
 
 ---
+
+## Python pipeline (in progress)
+
+The python pipeline is consisting to remake a similar layer to V1 to allow reproducibility of the feasibility screening stage. 
+
+|Stage | Layer | Script | Status|
+|------|-------|---------|------|
+| P1 | L6      |l6_vic_mask.py | runs  |
+| P2 | L1, L6  |          |      |
+| P3 | L2      |          |      |
+| P4 | P3      |          |      |
+| P6 | P4      |          |      |
+| P7 | L5      |          |      |
+| P8 | L3      |          |      |
+| P9 | L7      |          |      |
+
+
 
 ## Methodology
 
@@ -173,7 +190,11 @@ Road data © OpenStreetMap contributors, licensed under ODbL 1.0 (attribution an
 
 This is a Stage 1 desktop feasibility screen. It identifies where solar development is *physically viable* at a broad scale — it does not replace the detailed assessments required before any project proceeds to planning approval or financing.
 
+**projection in EPSG: 7855** All the layers are reprojected in the GDA2020 zone 55 (EPSG:7855). This projection can have up to 0.3% distortion. 51.6% of the state is outside zone 55. The CRS has been chosen at the beginning, and kept for continuity. A projection covering all the wide of the state like EPSG:7899 would reduce the distortion over Victoria [Surveyor-General of Victoria].
+
 **Weights not derived.** The weights (35/25/20/10/10) reflect my own judgement; they were not derived with a structured method such as the Analytic Hierarchy Process (AHP), and no sensitivity analysis was run. Changing the weights could therefore change the ranking of cells, including which areas fall in the ≥4.5 class.
+
+**DEM resolution** The slope made with DEM has been resampled with a pixel size of 250m and computed to create the slope. This process made in this order reduces the slope degrees, it is why the slope max is about 38.7° and the mean around 2.9°degrees. Computing slope and aggregate at 250m will keep the steepness of the landscape.
 
 **Grid capacity not modelled.** Distance to transmission is used as a proxy for connection cost, but does not account for available network capacity. Transmission lines in high-suitability zones may already be at capacity, which can block new projects.
 
@@ -186,8 +207,6 @@ This is a Stage 1 desktop feasibility screen. It identifies where solar developm
 **Flood and bushfire risk not modelled.** Parts of the Murray River corridor identified as highly suitable are subject to periodic flooding affecting insurance, financing terms, and long-term panel degradation. Bushfire-prone areas under the Victorian planning scheme are not separately filtered.
 
 **Logistics constraints not modelled.** Laydown areas, heavy-vehicle access over a 12–18 month build, worker accommodation and water availability are not reflected in the road distance criterion.
-
-**DEM resolution.** The 10 m Vicmap Elevation DEM was resampled to the 250 m analysis grid using nearest neighbour, so each cell takes the elevation of a single 10 m point and local slopes are probably underestimated. Computing slope at 10 m and then aggregating to 250 m would be more accurate; site-specific assessment would require the full-resolution terrain data.
 
 **Solar project locations.** Project markers shown on the map are approximate, derived from CER postcode data and public project records rather than surveyed coordinates. Shown as context only, not as authoritative siting.
 

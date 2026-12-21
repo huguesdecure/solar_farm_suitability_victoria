@@ -5,7 +5,7 @@ masks:    1 = buildable, 0 = excluded
 classes resample: nearest only (never average)
 
 ## L6 VICTORIA (first: defines the grid)
-in:   data/raw/vic_boundary.shp
+in:   data/raw/victoria_boundaries/STE_2021_AUST_SHP_GDA2020.zip
   1 to_crs     | gdf.to_crs(7855)
   2 make_valid | gdf.geometry = gdf.make_valid()
   3 rasterize  | rasterio.features.rasterize(shapes, out_shape, transform,
