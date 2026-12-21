@@ -9,11 +9,17 @@
 *.prj
 *.cpg
 *.qpj
+*.aux.xml
 
 # QGIS project files (contain local paths)
 *.qgs
 *.qgz
 *.qgs~
+
+
+#backup folder
+.ipynb_checkpoints/
+.vscode/
 
 # OS files
 .DS_Store
@@ -21,8 +27,8 @@ Thumbs.db
 desktop.ini
 
 # Folders to ignore
-processed data/
-raw data/
+data/processed/
+data/raw
 template/
 analysis/
 intermediate/
